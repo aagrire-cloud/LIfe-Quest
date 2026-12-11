@@ -75,6 +75,9 @@ h1{font-size:clamp(1.65rem,4vw,2.4rem);line-height:1.1;margin:0;font-weight:950}
 @media(max-width:600px){.wrap{padding:14px 12px 42px}.hero{grid-template-columns:1fr;padding:18px}.level-side{align-items:flex-start;text-align:left}.level-number{font-size:2rem}.achievement-grid{grid-template-columns:repeat(2,1fr)}.profile-edit{max-width:none}.quest{align-items:flex-start;flex-wrap:wrap}.quest-main{min-width:calc(100% - 45px)}.quest-actions{margin-left:40px}.header-right .chip{display:none}.panel{padding:15px}.form-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#101a32">
+<meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
 <div class="wrap">
@@ -333,6 +336,15 @@ $("closeHelp").addEventListener("click",()=>$("helpModal").classList.remove("sho
 $("helpModal").addEventListener("click",e=>{if(e.target===$("helpModal"))$("helpModal").classList.remove("show");});
 $("questDate").value=today();
 loadProfile();render();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("LifeQuest PWA is actief!"))
+      .catch(error => console.error("PWA fout:", error));
+  });
+}
 </script>
 </body>
 </html>
