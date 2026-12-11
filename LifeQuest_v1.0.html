@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>LifeQuest — Your life, your quest</title>
+<style>
+:root{
+ --bg:#090d18;--panel:#111a2b;--panel2:#17243a;--line:#263954;
+ --text:#edf4ff;--muted:#91a3bd;--gold:#ffd36b;--cyan:#67e8f9;
+ --green:#65e6a8;--purple:#b99aff;--red:#ff7f91;--shadow:0 18px 55px #0006;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif;
+ background:radial-gradient(ellipse at 12% -10%,#253b65 0,transparent 38%),radial-gradient(ellipse at 100% 0,#35265b 0,transparent 30%),var(--bg)}
+button,input,select,textarea{font:inherit}
+button{border:0;cursor:pointer;font-weight:800;border-radius:12px;padding:11px 15px;color:#09111e;background:linear-gradient(135deg,var(--cyan),#8ca9ff);transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:#1b2a42;color:var(--text);border:1px solid var(--line)}
+button.gold{background:linear-gradient(135deg,#ffe39a,#e5a83b);color:#241706}
+button.danger{background:#3a1d2b;color:#ffc1ca;border:1px solid #633044}
+input,select,textarea{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0b1424;color:var(--text);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #67e8f91a}
+label{display:block;color:var(--muted);font-size:.82rem;margin:0 0 5px}
+.wrap{max-width:1180px;margin:auto;padding:22px 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#ffe39a,#b98230);color:#241706;font-size:1.55rem;box-shadow:0 8px 25px #e6ad4433}
+.logo{font-size:1.2rem;font-weight:1000;letter-spacing:.16em}.tagline{font-size:.68rem;letter-spacing:.16em;color:var(--muted)}
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.chip{padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:var(--gold);font-size:.76rem;background:#111a2b}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;padding:24px;border:1px solid #3b5277;border-radius:23px;background:linear-gradient(120deg,#1c2d49ee,#121a2cee 70%);box-shadow:var(--shadow);margin-bottom:17px}
+.hero:after{content:"✦";position:absolute;right:25%;top:-65px;font-size:220px;color:#fff;opacity:.025;pointer-events:none}
+.eyebrow{font-size:.7rem;letter-spacing:.17em;color:var(--cyan);font-weight:900;text-transform:uppercase}
+.player-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:7px 0 3px}
+h1{font-size:clamp(1.65rem,4vw,2.4rem);line-height:1.1;margin:0;font-weight:950}
+.rank{color:var(--gold);font-size:.9rem;font-weight:800}
+.level-side{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right}
+.level-number{font-size:2.6rem;line-height:1;color:var(--gold);font-weight:1000;text-shadow:0 0 25px #ffd36b33}
+.level-caption{font-size:.72rem;color:var(--muted);letter-spacing:.14em}
+.xp-info{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.78rem;margin:18px 0 7px}
+.progress{height:13px;border-radius:30px;background:#080e19;border:1px solid #344661;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#6e8cff,#67e8f9,#65e6a8);border-radius:30px;transition:width .5s}
+.profile-edit{display:flex;gap:7px;max-width:420px;margin-top:12px}.profile-edit input{padding:9px 11px}.profile-edit button{white-space:nowrap;padding:9px 12px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:17px 0}
+.stat{background:linear-gradient(145deg,#142139,#101827);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+.stat-icon{font-size:1.2rem}.stat strong{display:block;font-size:1.45rem;margin-top:3px}.stat span:last-child{color:var(--muted);font-size:.76rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:16px;align-items:start}
+.panel{background:linear-gradient(145deg,#141f33f5,#101827f5);border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 10px 35px #0003;min-width:0}
+.panel+.panel{margin-top:16px}.panel h2{font-size:1.02rem;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.section-sub{font-size:.78rem;color:var(--muted);margin:-8px 0 13px}
+.quest-list{display:grid;gap:9px}
+.quest{display:flex;align-items:center;gap:11px;padding:12px;background:#0c1627;border:1px solid #22344f;border-radius:14px;min-width:0}
+.quest.done{opacity:.62;border-color:#315b50}.quest-main{flex:1;min-width:0}.quest-name{font-weight:800;overflow-wrap:anywhere}.quest.done .quest-name{text-decoration:line-through;color:var(--muted)}
+.quest-meta{font-size:.72rem;color:var(--muted);margin-top:2px}.quest-xp{font-size:.82rem;color:var(--gold);font-weight:900;white-space:nowrap}
+.quest-actions{display:flex;gap:6px;align-items:center}.quest-actions button{padding:8px 10px;font-size:.76rem}.quest-actions .complete{background:#21483c;color:#b9ffdb;border:1px solid #39745e}
+.quest-check{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:#182a42;color:var(--cyan);font-weight:900;flex:none}
+.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed #34445e;border-radius:13px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.tab{padding:8px 11px;background:#0c1627;color:var(--muted);border:1px solid var(--line);font-size:.78rem}.tab.active{background:#203b56;color:var(--cyan);border-color:#4b8194}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin-bottom:10px}.form-actions{display:flex;gap:8px;flex-wrap:wrap}
+.generator-output{display:grid;gap:8px;margin-top:12px}.suggestion{display:flex;align-items:center;gap:10px;padding:10px;background:#0c1627;border:1px solid var(--line);border-radius:12px}.suggestion>div{flex:1;min-width:0}.suggestion small{display:block;color:var(--muted)}
+.achievement-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.achievement{padding:13px;border-radius:14px;background:#0c1627;border:1px solid var(--line);min-width:0}
+.achievement.unlocked{border-color:#a47b34;background:linear-gradient(145deg,#3b301b,#121c2d);box-shadow:0 0 20px #ffd36b12}
+.achievement-icon{font-size:1.65rem}.achievement b{display:block;font-size:.82rem;margin:4px 0}.achievement small{display:block;color:var(--muted);font-size:.7rem;min-height:34px}.status{display:inline-block;margin-top:8px;border-radius:99px;padding:4px 8px;background:#26344a;color:#aab8cc;font-size:.65rem;font-weight:900}.unlocked .status{background:#59451f;color:#ffe4a0}
+.streak-box{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid #614d2c;background:linear-gradient(120deg,#302619,#171f30);border-radius:14px}
+.streak-number{font-size:2rem;color:var(--gold);font-weight:1000}.streak-box small{display:block;color:var(--muted)}
+.history-list{display:grid;gap:7px}.history-item{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.8rem}.history-item:last-child{border:0}
+.notice{color:var(--muted);font-size:.72rem;margin-top:12px}.footer{text-align:center;color:#71829c;font-size:.72rem;margin-top:22px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#173d35;border:1px solid #4d9d7c;color:#dcffed;padding:12px 17px;border-radius:13px;box-shadow:var(--shadow);transition:.25s;z-index:10;max-width:calc(100% - 28px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{position:fixed;inset:0;background:#030711c9;display:none;place-items:center;padding:18px;z-index:20}.modal-backdrop.show{display:grid}.modal{width:min(440px,100%);background:#142139;border:1px solid #405675;border-radius:20px;padding:22px;box-shadow:var(--shadow)}.modal h2{margin:0 0 8px}.modal p{color:var(--muted);font-size:.86rem}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.wrap{padding:14px 12px 42px}.hero{grid-template-columns:1fr;padding:18px}.level-side{align-items:flex-start;text-align:left}.level-number{font-size:2rem}.achievement-grid{grid-template-columns:repeat(2,1fr)}.profile-edit{max-width:none}.quest{align-items:flex-start;flex-wrap:wrap}.quest-main{min-width:calc(100% - 45px)}.quest-actions{margin-left:40px}.header-right .chip{display:none}.panel{padding:15px}.form-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="brand-mark">⚔</div><div><div class="logo">LIFEQUEST</div><div class="tagline">YOUR LIFE. YOUR QUEST. YOUR LEVEL.</div></div></div>
+ <div class="header-right"><span class="chip">✦ RPG PRODUCTIVITY</span><button class="secondary" id="helpBtn" type="button">How to play</button></div>
+</header>
+
+<section class="hero">
+ <div>
+  <div class="eyebrow">Player profile · Adventurer</div>
+  <div class="player-line"><h1 id="playerName">Player</h1><span class="rank" id="rank">Novice Adventurer</span></div>
+  <div class="profile-edit"><input id="playerNameInput" maxlength="24" placeholder="Choose your player name" aria-label="Player name"><button id="savePlayerName" type="button">Save</button></div>
+  <div class="xp-info"><span id="levelLabel">LEVEL 1</span><strong id="xpLabel">0 / 200 XP</strong></div>
+  <div class="progress"><div class="progress-fill" id="xpBar"></div></div>
+ </div>
+ <div class="level-side"><div class="level-number" id="levelNumber">LV. 1</div><div class="level-caption">CURRENT LEVEL</div><div style="margin-top:13px;color:var(--muted);font-size:.78rem" id="nextLevel">200 XP to next level</div></div>
+</section>
+
+<div class="stats-grid">
+ <div class="stat"><span class="stat-icon">⚡</span><strong id="totalXp">0</strong><span>Total XP earned</span></div>
+ <div class="stat"><span class="stat-icon">✅</span><strong id="completedCount">0</strong><span>Quests completed</span></div>
+ <div class="stat"><span class="stat-icon">📅</span><strong id="todayCount">0/0</strong><span>Today's progress</span></div>
+ <div class="stat"><span class="stat-icon">🔥</span><strong id="streakCount">0 days</strong><span>Current streak</span></div>
+</div>
+
+<div class="layout">
+ <main>
+  <section class="panel">
+   <h2>📜 Daily quest board</h2>
+   <div class="tabs">
+    <button class="tab active" data-filter="today" type="button">Today</button>
+    <button class="tab" data-filter="all" type="button">All active</button>
+    <button class="tab" data-filter="done" type="button">Completed</button>
+   </div>
+   <div class="quest-list" id="questList"></div>
+   <div class="notice">Tip: kies haalbare missies. Je krijgt XP wanneer je een quest echt hebt afgerond.</div>
+  </section>
+  <section class="panel">
+   <h2>🏆 Achievements & badges</h2>
+   <div class="achievement-grid" id="achievementGrid"></div>
+  </section>
+  <section class="panel">
+   <h2>📊 Your adventure stats</h2>
+   <div class="stats-grid" style="margin:0">
+    <div class="stat"><strong id="easyCount">0</strong><span>Easy quests</span></div>
+    <div class="stat"><strong id="hardCount">0</strong><span>Hard / Epic quests</span></div>
+    <div class="stat"><strong id="bestStreak">0</strong><span>Best streak</span></div>
+    <div class="stat"><strong id="earnedBadges">0/8</strong><span>Badges unlocked</span></div>
+   </div>
+   <div class="history-list" id="historyList" style="margin-top:12px"></div>
+  </section>
+ </main>
+ <aside>
+  <section class="panel">
+   <h2>✚ Create a quest</h2>
+   <form id="questForm">
+    <div class="field"><label for="questName">Quest name</label><input id="questName" maxlength="70" placeholder="E.g. Read for 20 minutes" required></div>
+    <div class="form-grid">
+     <div class="field"><label for="difficulty">Difficulty</label><select id="difficulty"><option value="Easy">Easy · 10 XP</option><option value="Medium" selected>Medium · 25 XP</option><option value="Hard">Hard · 50 XP</option><option value="Epic">Epic · 100 XP</option></select></div>
+     <div class="field"><label for="category">Category</label><select id="category"><option>Health</option><option>Knowledge</option><option>Discipline</option><option>Money</option><option>Creativity</option><option>Other</option></select></div>
+    </div>
+    <div class="field"><label for="questDate">Quest date</label><input id="questDate" type="date"></div>
+    <button type="submit">＋ Add quest</button>
+   </form>
+  </section>
+  <section class="panel">
+   <h2>🧠 Quest generator</h2>
+   <p class="section-sub">Turn your plans into missions.</p>
+   <label for="plan">What's on your plan today?</label>
+   <textarea id="plan" rows="3" placeholder="E.g. maths homework, walk, tidy my room..."></textarea>
+   <button class="secondary" id="generate" type="button">✦ Generate quests</button>
+   <div class="generator-output" id="suggestions"></div>
+   <div class="notice">Quest suggestions are generated locally from keywords. No account or paid AI needed.</div>
+  </section>
+  <section class="panel">
+   <h2>🔥 Daily streak</h2>
+   <div class="streak-box"><div><div style="font-weight:900">Consistency is power</div><small id="streakMessage">Complete a quest today to start your streak.</small></div><div class="streak-number" id="streakBig">0</div></div>
+   <div class="notice">A day counts when you complete at least one quest. Your streak updates automatically.</div>
+  </section>
+  <section class="panel">
+   <h2>⚙ Save & settings</h2>
+   <p class="section-sub">Your progress is stored in this browser on this device.</p>
+   <div class="form-actions"><button class="secondary" id="exportBtn" type="button">Export backup</button><button class="secondary" id="importBtn" type="button">Import backup</button><input id="importFile" type="file" accept="application/json" hidden></div>
+   <button class="danger" id="resetBtn" type="button" style="margin-top:10px">Reset all progress</button>
+   <div class="notice">Export a backup before switching devices or clearing browser data.</div>
+  </section>
+ </aside>
+</div>
+<div class="footer">LIFEQUEST · YOUR LIFE. YOUR QUEST. YOUR LEVEL. · v1.0</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-backdrop" id="helpModal"><div class="modal"><h2>⚔ Welcome, adventurer!</h2><p>LifeQuest turns real-life goals into quests. Add a mission, choose its difficulty and complete it to earn XP. Every 200 XP gives you a new level. Complete at least one quest in a day to build your streak.</p><p><b>Easy:</b> 10 XP · <b>Medium:</b> 25 XP · <b>Hard:</b> 50 XP · <b>Epic:</b> 100 XP</p><p>Your progress stays in this browser. Use Export backup to keep a copy.</p><button id="closeHelp" type="button">Let's quest!</button></div></div>
+<script>
+"use strict";
+const XP={Easy:10,Medium:25,Hard:50,Epic:100};
+const STORAGE_KEY="lifequest_mvp_v1";
+const PROFILE_KEY="lifequestPlayerName";
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");};
+const dateOffset=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");};
+const makeId=()=>("q"+Date.now().toString(36)+Math.random().toString(36).slice(2,8));
+const defaultState=()=>({version:1,xp:0,completed:0,quests:[
+{id:makeId(),name:"Plan your most important task",difficulty:"Easy",category:"Discipline",done:false,date:today(),createdAt:Date.now()},
+{id:makeId(),name:"Learn or practise for 20 minutes",difficulty:"Medium",category:"Knowledge",done:false,date:today(),createdAt:Date.now()},
+{id:makeId(),name:"Get some fresh air",difficulty:"Easy",category:"Health",done:false,date:today(),createdAt:Date.now()}
+],completionDates:[],history:[],bestStreak:0});
+function loadState(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(saved&&Array.isArray(saved.quests)){
+   return {...defaultState(),...saved,quests:saved.quests.map(q=>({...q,id:q.id||makeId(),date:q.date||today(),done:!!q.done}))};
+  }
+ }catch(e){console.warn("Could not load save",e);}
+ return defaultState();
+}
+let state=loadState();
+let currentFilter="today";
+let toastTimer;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
+function levelInfo(xp){return {level:Math.floor(xp/200)+1,within:xp%200};}
+function showToast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600);}
+function completedDates(){return [...new Set([...(state.completionDates||[]),...(state.quests||[]).filter(q=>q.done).map(q=>q.completedDate||q.date)])].sort();}
+function streakInfo(){
+ const dates=completedDates();let streak=0;let cursor=today();
+ if(!dates.includes(cursor))cursor=dateOffset(-1);
+ while(dates.includes(cursor)){streak++;const d=new Date(cursor+"T12:00:00");d.setDate(d.getDate()-1);cursor=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
+ return streak;
+}
+const achievements=[
+ {id:"first",icon:"⚔️",name:"First Steps",desc:"Complete your first quest",test:()=>state.completed>=1},
+ {id:"five",icon:"🧭",name:"Getting Started",desc:"Complete 5 quests",test:()=>state.completed>=5},
+ {id:"ten",icon:"🔥",name:"Quest Grinder",desc:"Complete 10 quests",test:()=>state.completed>=10},
+ {id:"xp250",icon:"💎",name:"XP Hunter",desc:"Earn 250 total XP",test:()=>state.xp>=250},
+ {id:"xp1000",icon:"👑",name:"XP Royalty",desc:"Earn 1,000 total XP",test:()=>state.xp>=1000},
+ {id:"level5",icon:"🛡️",name:"Veteran",desc:"Reach level 5",test:()=>levelInfo(state.xp).level>=5},
+ {id:"level10",icon:"🐉",name:"Legend",desc:"Reach level 10",test:()=>levelInfo(state.xp).level>=10},
+ {id:"streak3",icon:"🔥",name:"On a Roll",desc:"Build a 3-day streak",test:()=>streakInfo()>=3}
+];
+function renderAchievements(){
+ const unlocked=JSON.parse(localStorage.getItem("lifequest_unlocked_badges")||"[]");
+ $("achievementGrid").innerHTML="";
+ let newly=[];
+ achievements.forEach(a=>{
+  const yes=a.test();const card=document.createElement("div");card.className="achievement"+(yes?" unlocked":"");
+  card.innerHTML=`<div class="achievement-icon">${a.icon}</div><b>${a.name}</b><small>${a.desc}</small><span class="status">${yes?"🏆 UNLOCKED":"🔒 LOCKED"}</span>`;
+  $("achievementGrid").append(card);
+  if(yes&&!unlocked.includes(a.id))newly.push(a);
+ });
+ if(newly.length){localStorage.setItem("lifequest_unlocked_badges",JSON.stringify([...unlocked,...newly.map(a=>a.id)]));showToast("🏆 Achievement unlocked: "+newly[0].name+"!");}
+ $("earnedBadges").textContent=achievements.filter(a=>a.test()).length+"/"+achievements.length;
+}
+function renderQuests(){
+ const list=$("questList");list.innerHTML="";
+ let quests=state.quests.slice().sort((a,b)=>(a.done-b.done)||a.date.localeCompare(b.date)||(a.createdAt||0)-(b.createdAt||0));
+ if(currentFilter==="today")quests=quests.filter(q=>q.date===today());
+ if(currentFilter==="all")quests=quests.filter(q=>!q.done);
+ if(currentFilter==="done")quests=quests.filter(q=>q.done);
+ if(!quests.length){const empty=document.createElement("div");empty.className="empty";empty.textContent=currentFilter==="today"?"No quests for today yet. Add one on the right!":"Nothing to show here yet.";list.append(empty);return;}
+ quests.forEach(q=>{
+  const row=document.createElement("div");row.className="quest"+(q.done?" done":"");
+  const check=document.createElement("div");check.className="quest-check";check.textContent=q.done?"✓":"✦";
+  const main=document.createElement("div");main.className="quest-main";
+  const name=document.createElement("div");name.className="quest-name";name.textContent=q.name;
+  const meta=document.createElement("div");meta.className="quest-meta";meta.textContent=`${q.category||"Other"} · ${q.difficulty} · ${q.date===today()?"Today":q.date}`;
+  main.append(name,meta);
+  const xp=document.createElement("div");xp.className="quest-xp";xp.textContent="+"+(XP[q.difficulty]||10)+" XP";
+  const actions=document.createElement("div");actions.className="quest-actions";
+  if(!q.done){const complete=document.createElement("button");complete.className="complete";complete.textContent="Complete";complete.addEventListener("click",()=>completeQuest(q.id));actions.append(complete);}
+  const del=document.createElement("button");del.className="secondary";del.textContent="×";del.title="Delete quest";del.setAttribute("aria-label","Delete "+q.name);del.addEventListener("click",()=>deleteQuest(q.id));actions.append(del);
+  row.append(check,main,xp,actions);list.append(row);
+ });
+}
+function render(){
+ const info=levelInfo(state.xp);const streak=streakInfo();
+ $("levelNumber").textContent="LV. "+info.level;$("levelLabel").textContent="LEVEL "+info.level;
+ $("xpLabel").textContent=info.within+" / 200 XP";$("xpBar").style.width=(info.within/200*100)+"%";
+ $("nextLevel").textContent=(200-info.within)+" XP to next level";
+ $("rank").textContent=info.level<3?"Novice Adventurer":info.level<5?"Rising Adventurer":info.level<8?"Elite Adventurer":info.level<10?"Master Adventurer":"Legendary Adventurer";
+ $("totalXp").textContent=state.xp;$("completedCount").textContent=state.completed;
+ const todayQuests=state.quests.filter(q=>q.date===today());$("todayCount").textContent=todayQuests.filter(q=>q.done).length+"/"+todayQuests.length;
+ $("streakCount").textContent=streak+" days";$("streakBig").textContent=streak;
+ $("streakMessage").textContent=streak?`You're on a ${streak}-day streak. Keep it going!`:"Complete a quest today to start your streak.";
+ $("easyCount").textContent=state.quests.filter(q=>q.done&&q.difficulty==="Easy").length;
+ $("hardCount").textContent=state.quests.filter(q=>q.done&&(q.difficulty==="Hard"||q.difficulty==="Epic")).length;
+ $("bestStreak").textContent=state.bestStreak||0;
+ renderQuests();renderAchievements();renderHistory();
+}
+function renderHistory(){
+ const box=$("historyList");box.innerHTML="";
+ const recent=(state.history||[]).slice(-5).reverse();
+ if(!recent.length){const n=document.createElement("div");n.className="notice";n.textContent="Your completed quests will appear here.";box.append(n);return;}
+ recent.forEach(h=>{const row=document.createElement("div");row.className="history-item";const a=document.createElement("span");a.textContent=h.name;const b=document.createElement("b");b.style.color="var(--gold)";b.textContent="+"+h.xp+" XP";row.append(a,b);box.append(row);});
+}
+function completeQuest(id){
+ const q=state.quests.find(x=>x.id===id);if(!q||q.done)return;
+ const oldLevel=levelInfo(state.xp).level;q.done=true;q.completedDate=today();q.completedAt=Date.now();
+ const earned=XP[q.difficulty]||10;state.xp+=earned;state.completed++;
+ state.completionDates=[...new Set([...(state.completionDates||[]),today()])];
+ state.history=[...(state.history||[]),{name:q.name,xp:earned,date:today()}].slice(-30);
+ const streak=streakInfo();state.bestStreak=Math.max(state.bestStreak||0,streak);
+ save();render();const newLevel=levelInfo(state.xp).level;
+ showToast(newLevel>oldLevel?`⬆ LEVEL UP! You reached level ${newLevel}!`:`Quest completed! +${earned} XP`);
+}
+function deleteQuest(id){const q=state.quests.find(x=>x.id===id);if(!q)return;if(!confirm(`Delete "${q.name}"?`))return;state.quests=state.quests.filter(x=>x.id!==id);save();render();showToast("Quest removed.");}
+$("questForm").addEventListener("submit",e=>{
+ e.preventDefault();const name=$("questName").value.trim();if(!name)return;
+ state.quests.push({id:makeId(),name,difficulty:$("difficulty").value,category:$("category").value,done:false,date:$("questDate").value||today(),createdAt:Date.now()});
+ save();e.target.reset();$("questDate").value=today();render();showToast("Quest added to your board!");
+});
+$("savePlayerName").addEventListener("click",()=>{
+ const name=$("playerNameInput").value.trim();if(!name||name.length>24){showToast("Choose a name between 1 and 24 characters.");return;}
+ localStorage.setItem(PROFILE_KEY,name);$("playerName").textContent=name;showToast("Profile saved!");
+});
+$("playerNameInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("savePlayerName").click();});
+function makeSuggestion(name){
+ const s=name.toLowerCase();let difficulty="Medium",category="Other";
+ if(/sport|loop|wand|fiets|train|beweeg|buiten/.test(s)){category="Health";difficulty="Medium";}
+ else if(/leer|school|boek|toets|huiswerk|oefen|stud/.test(s)){category="Knowledge";difficulty="Hard";}
+ else if(/werk|geld|sparen|bijles|verdien/.test(s)){category="Money";difficulty="Medium";}
+ else if(/opruim|plan|wek|bed|kamer|tas/.test(s)){category="Discipline";difficulty="Easy";}
+ else if(/teken|schrijf|maak|muziek/.test(s)){category="Creativity";difficulty="Medium";}
+ return {name:name.charAt(0).toUpperCase()+name.slice(1),difficulty,category};
+}
+$("generate").addEventListener("click",()=>{
+ const raw=$("plan").value.trim(),out=$("suggestions");out.innerHTML="";
+ if(!raw){out.textContent="Write a few tasks first.";return;}
+ const parts=raw.split(/[,;\n]|\s+en\s+/i).map(x=>x.trim()).filter(Boolean).slice(0,8);
+ parts.forEach(part=>{
+  const item=makeSuggestion(part),row=document.createElement("div");row.className="suggestion";
+  const details=document.createElement("div");const title=document.createElement("b");title.textContent=item.name;const meta=document.createElement("small");meta.textContent=item.category+" · "+item.difficulty+" · "+XP[item.difficulty]+" XP";details.append(title,meta);
+  const add=document.createElement("button");add.textContent="Add";add.className="secondary";add.addEventListener("click",()=>{state.quests.push({id:makeId(),...item,done:false,date:today(),createdAt:Date.now()});save();render();add.disabled=true;add.textContent="Added";showToast("Quest added!");});
+  row.append(details,add);out.append(row);
+ });
+});
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{currentFilter=btn.dataset.filter;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));renderQuests();}));
+$("exportBtn").addEventListener("click",()=>{
+ const data={state,playerName:localStorage.getItem(PROFILE_KEY)||"Player",unlocked:JSON.parse(localStorage.getItem("lifequest_unlocked_badges")||"[]")};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="lifequest-backup.json";a.click();URL.revokeObjectURL(url);showToast("Backup exported!");
+});
+$("importBtn").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const data=JSON.parse(await file.text());const imported=data.state||data;if(!Array.isArray(imported.quests)||typeof imported.xp!=="number")throw new Error("Invalid backup");
+ state={...defaultState(),...imported};if(data.playerName)localStorage.setItem(PROFILE_KEY,data.playerName);if(data.unlocked)localStorage.setItem("lifequest_unlocked_badges",JSON.stringify(data.unlocked));save();loadProfile();render();showToast("Backup imported!");}
+ catch(err){showToast("That backup file could not be read.");}
+ e.target.value="";
+});
+$("resetBtn").addEventListener("click",()=>{
+ if(!confirm("This will erase all LifeQuest progress in this browser. Have you exported a backup?"))return;
+ state=defaultState();localStorage.removeItem("lifequest_unlocked_badges");localStorage.removeItem(PROFILE_KEY);save();loadProfile();render();showToast("Your adventure has restarted.");
+});
+function loadProfile(){const name=localStorage.getItem(PROFILE_KEY)||"Player";$("playerName").textContent=name;$("playerNameInput").value=name;}
+$("helpBtn").addEventListener("click",()=>$("helpModal").classList.add("show"));
+$("closeHelp").addEventListener("click",()=>$("helpModal").classList.remove("show"));
+$("helpModal").addEventListener("click",e=>{if(e.target===$("helpModal"))$("helpModal").classList.remove("show");});
+$("questDate").value=today();
+loadProfile();render();
+</script>
+</body>
+</html>
